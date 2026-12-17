@@ -25,6 +25,10 @@ canvas,
   overflow: hidden;
   pointer-events: none;
 }
+/* Keep the fixed animation stage from scrolling internally when a control is focused. */
+main {
+  overflow: clip;
+}
 #palace {
   background: center / 100% 100% url("/palace.webp");
 }
