@@ -15,6 +15,6 @@ Edit the events array in main.js to update the schedule. The music button plays 
 
 ## Pre-wedding portraits
 
-Three animated stops use sample illustrations. Replace public/memories/1.webp, 2.webp and 3.webp with portrait WebP photos in that order. Aim for a 3:4 crop with faces near the centre. Update the captions and alt text in the memories array in main.js. Only commit photos you want to make public in this repository.
+Three animated stops use Anup and Saloni’s illustrated Engagement, Haldi and Sangeet portraits. Replace public/memories/1.webp, 2.webp and 3.webp with portrait WebP photos in that order. Aim for a 3:4 crop with faces near the centre. Update the captions and alt text in the memories array in main.js. Only commit photos you want to make public in this repository.
 
 For a private test, open the itinerary menu and choose Preview your own photos. Select up to three images. They stay in that browser tab, disappear on reload and are never included in copied links.

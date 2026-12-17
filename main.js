@@ -43,9 +43,9 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)");
 const dialog = $("dialog");
 // Insert a memory on the way to Haldi, between the two days and before the vows.
 const memories = [
-  ["Where we began", "A shared laugh beneath the marigolds"],
-  ["Just us", "Together on the lake at sunset"],
-  ["One more dance", "Dancing under the stars"],
+  ["Where we began", "Illustrated portrait of Anup and Saloni at their engagement"],
+  ["Just us", "Illustrated portrait of Saloni applying haldi to Anup"],
+  ["One more dance", "Illustrated portrait of Anup and Saloni dancing at Sangeet"],
 ];
 const route = [...events];
 for (const [index, photo] of [
