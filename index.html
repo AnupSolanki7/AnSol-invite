@@ -45,6 +45,9 @@
         alt="Anup and Saloni in a flower-draped vintage car"
       />
       <canvas aria-hidden="true"></canvas>
+      <div id="canopy" aria-hidden="true">
+        <div>A <em>&amp;</em> S</div>
+      </div>
       <div id="petals"></div>
       <section id="stops" aria-label="Wedding celebrations"></section>
       <button id="next">
@@ -77,6 +80,16 @@
         /><button id="copy">Copy link</button>
       </div>
       <output></output>
+      <details>
+        <summary>Preview your own photos</summary>
+        <p>
+          Choose up to three photos to try in the journey. Only you can see them
+          on this device until you reload.
+        </p>
+        <input type="file" id="photos" accept="image/*" multiple />
+        <button id="restore">Restore illustrations</button>
+        <small role="status"></small>
+      </details>
     </dialog>
     <script type="module" src="/main.js"></script>
   </body>
