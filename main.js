@@ -46,10 +46,10 @@ $("#name").value = guest;
 if (guest) $("#guest").textContent = "Dear " + guest + ",";
 const reduced = matchMedia("(prefers-reduced-motion:reduce)");
 const dialog = $("dialog");
-// Insert a memory on the way to Haldi, between the two days and before the vows.
+// Each ceremony has its own illustrated portrait immediately after the event card.
 const memories = [
   [
-    "Where it all began",
+    "A promise of forever",
     "Illustrated portrait of Anup and Saloni at their engagement",
     "A promise of forever, surrounded by love and the people who mean the world to us.",
   ],
@@ -63,14 +63,27 @@ const memories = [
     "Illustrated portrait of Anup and Saloni dancing at Sangeet",
     "Every song, every step and every shared smile brings us closer to our beautiful tomorrow.",
   ],
+  [
+    "An evening to remember",
+    "Illustrated portrait of Anup and Saloni dressed for their reception",
+    "Surrounded by warm wishes and smiling hearts, we look forward to celebrating this special evening with you.",
+  ],
+  [
+    "Together, for a lifetime",
+    "Illustrated portrait of Anup and Saloni taking their wedding vows beneath the mandap",
+    "Two hearts, seven sacred promises and a lifetime of togetherness. May your blessings guide every step of our journey.",
+  ],
 ];
-const route = [...events];
-for (const [index, photo] of [
-  [4, 2],
-  [2, 1],
-  [0, 0],
-])
-  route.splice(index, 0, [memories[photo][0], null, null, null, photo]);
+// The asset numbers remain stable for the existing portraits (Sagai, Haldi, Sangeet).
+const eventPortraits = [1, 2, 0, 3, 4];
+const route = events.flatMap((event, i) => {
+  const photo = eventPortraits[i];
+  return photo === undefined
+    ? [event]
+    : [event, [memories[photo][0], null, null, null, photo]];
+});
+const memoryStops = route.flatMap((stop, i) => stop[4] === undefined ? [] : [i]);
+const photoOrder = memoryStops.map((i) => route[i][4]);
 const last = route.length + 1;
 document.body.style.height = (last + 1) * 100 + "svh";
 const photoFrames = [];
@@ -99,7 +112,7 @@ function restore() {
 }
 $("#restore").onclick = restore;
 $("#photos").onchange = async (e) => {
-  const files = [...e.target.files].slice(0, 3);
+  const files = [...e.target.files].slice(0, photoOrder.length);
   if (!files.length) return;
   restore();
   for (const file of files) {
@@ -112,7 +125,7 @@ $("#photos").onchange = async (e) => {
       URL.revokeObjectURL(url);
       continue;
     }
-    const img = photoFrames[previews.length];
+    const img = photoFrames[photoOrder[previews.length]];
     img.src = url;
     img.alt = "Anup and Saloni • pre-wedding portrait";
     previews.push(url);
@@ -122,7 +135,7 @@ $("#photos").onchange = async (e) => {
     return;
   }
   dialog.close();
-  jump(2);
+  jump(memoryStops[0] + 2);
 };
 const jump = (p) =>
   window.scrollTo({
@@ -245,7 +258,7 @@ function render() {
   $("header").style.opacity = 1 - smooth((lift - 0.03) / 0.32);
   $("#palace").style.transform = "scale(" + (1 + 0.09 * lift) + ")";
   const focus = Math.max(
-    ...[0, 3, 6].map((i) => 1 - smooth((Math.abs(p - i - 2) - 0.2) / 0.65)),
+    ...memoryStops.map((i) => 1 - smooth((Math.abs(p - i - 2) - 0.2) / 0.65)),
   );
   const start = Math.min(
     h * (mobile ? 0.42 : 0.51),
