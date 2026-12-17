@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffebca" />
+    <title>Anup & Saloni · 23–24 February 2027</title>
+    <meta
+      name="description"
+      content="Padharo Sa! Join Anup and Saloni for two days of wedding celebrations, 23–24 February 2027."
+    />
+  </head>
+  <body>
+    <main>
+      <div id="palace"></div>
+      <div id="road"></div>
+      <header>
+        <svg viewBox="0 0 180 48" class="lotus" aria-hidden="true">
+          <g stroke="currentColor" fill="none" stroke-width="1.4">
+            <path d="M2 32H53m74 0h51M65 39Q32 6 57 26M115 39q33-33 8-13" />
+            <g fill="#df934f">
+              <path d="M90 41Q72 27 90 3Q108 27 90 41" />
+              <path
+                d="M89 42Q65 42 65 13Q81 18 89 42M91 42Q115 42 115 13Q99 18 91 42"
+                fill="#ce6551"
+              />
+              <path
+                d="M86 43Q66 46 55 29Q73 30 86 43M94 43Q114 46 125 29Q107 30 94 43"
+              />
+            </g>
+          </g>
+        </svg>
+        <div id="guest"></div>
+        <div class="small">The wedding of</div>
+        <h1>Anup <em>&amp;</em> Saloni</h1>
+        <div class="date">23 – 24 February 2027</div>
+      </header>
+      <div id="shadow"></div>
+      <img
+        id="fallback"
+        src="/front.webp"
+        alt="Anup and Saloni in a flower-draped vintage car"
+      />
+      <canvas aria-hidden="true"></canvas>
+      <div id="petals"></div>
+      <section id="stops" aria-label="Wedding celebrations"></section>
+      <button id="next">
+        <span>Scroll to begin</span>
+        <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+      </button>
+    </main>
+    <nav>
+      <button id="music" aria-label="Play music" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 17V6l11-3v12M9 9l11-3" />
+          <ellipse cx="6" cy="17" rx="3" ry="2.5" />
+          <ellipse cx="17" cy="15" rx="3" ry="2.5" />
+        </svg>
+      </button>
+      <button id="menu" aria-label="Open wedding itinerary">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+      </button>
+    </nav>
+    <dialog>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2>Our celebrations</h2>
+      <div id="links"></div>
+      <label for="name">Personalise a guest invitation</label>
+      <div class="share">
+        <input
+          id="name"
+          maxlength="80"
+          placeholder="Guest or family name"
+        /><button id="copy">Copy link</button>
+      </div>
+      <output></output>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

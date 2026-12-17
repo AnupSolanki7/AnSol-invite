@@ -1,0 +1,362 @@
+@import "@fontsource/cinzel/latin-600.css";
+@import "@fontsource/great-vibes/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-600-italic.css";
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #ffebca;
+  color: #76172b;
+  font:
+    600 16px Cinzel,
+    serif;
+  height: 800svh;
+}
+main,
+#palace,
+#road,
+canvas,
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+#palace {
+  background: center / 100% 100% url("/palace.webp");
+}
+#road {
+  background: center top / 100% auto repeat-y url("/road.webp");
+  opacity: 0;
+}
+header,
+article,
+#fallback,
+#shadow,
+#next {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+header {
+  top: 24%;
+  width: 76%;
+}
+.lotus {
+  width: min(19vh, 28vw);
+  color: #ae6727;
+  display: block;
+  margin: 0 auto 1.7vh;
+}
+.small,
+button,
+label {
+  font:
+    600 clamp(11px, 1.65vh, 17px) Cinzel,
+    serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+h1,
+h2 {
+  font:
+    400 min(9.5vw, 14vh) / 1.1 "Great Vibes",
+    cursive;
+  margin: 2vh 0 1vh;
+}
+em {
+  font: italic 600 0.57em "Cormorant Garamond";
+  color: #ad6725;
+  vertical-align: 12%;
+}
+.date {
+  font-size: min(2.55vh, 3.5vw);
+  letter-spacing: 0.11em;
+  color: #244c39;
+}
+#guest,
+p {
+  font:
+    italic 600 clamp(19px, 3vh, 34px)/1.15 "Cormorant Garamond",
+    serif;
+  overflow-wrap: anywhere;
+}
+#guest:not(:empty) {
+  margin: 0 auto 1.4vh;
+  max-width: 70%;
+  font-size: min(2.9vh, 4vw);
+}
+#fallback {
+  top: 66%;
+  width: min(51vh, 56vw);
+  filter: drop-shadow(0 7px 5px #44231855);
+}
+#shadow {
+  background: radial-gradient(ellipse, #362013ab, transparent 69%);
+  height: 8vh;
+  width: min(68vh, 65vw);
+  top: 86%;
+}
+button {
+  pointer-events: auto;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+}
+nav {
+  position: fixed;
+  right: max(15px, 2vw);
+  top: max(16px, env(safe-area-inset-top));
+  display: flex;
+  gap: 10px;
+}
+nav button,
+form button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #be873d;
+  display: grid;
+  place-items: center;
+  background: #fff2d8;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #47160029;
+}
+button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  width: 21px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#next,
+#copy,
+nav button:hover,
+button[aria-pressed="true"] {
+  background: #77182a;
+  color: #ffebc1;
+}
+#next {
+  top: 93%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 10px;
+  border: 1px solid #e6b870;
+  border-radius: 30px;
+  padding: 11px 22px;
+  outline: 1px solid #82192a;
+  box-shadow: 0 5px 18px #451f153b;
+  font-size: clamp(10px, 1.5vh, 14px);
+  letter-spacing: 0.15em;
+}
+#next:hover,
+#copy:hover {
+  background: #4e1020;
+}
+article {
+  width: 46%;
+  top: 66%;
+  opacity: 0;
+}
+h2 {
+  font-size: min(9.6vh, 7vw);
+  margin: 1.6vh auto;
+}
+p {
+  max-width: 32ch;
+  margin: 1.5vh auto;
+}
+article .small {
+  color: #97541c;
+}
+article .date {
+  font-size: min(2.2vh, 2vw);
+}
+#petals i {
+  position: absolute;
+  display: block;
+  border-radius: 80% 5% 80% 12%;
+  background: linear-gradient(45deg, #a61031, #fa8b75);
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  from {
+    transform: translateY(-5vh);
+  }
+  to {
+    transform: translate(8vw, 107vh) rotateX(540deg) rotateZ(480deg);
+  }
+}
+dialog {
+  background: #fff0d6;
+  color: inherit;
+  border: 4px double #af743b;
+  width: min(92vw, 460px);
+  padding: 30px 24px;
+  max-height: 90dvh;
+}
+dialog::backdrop {
+  background: #2a13088c;
+  backdrop-filter: blur(4px);
+}
+dialog h2 {
+  font-size: 42px;
+  text-align: center;
+  margin: 15px 0;
+}
+form button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font: 24px serif;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+#links button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid #bd863e59;
+  letter-spacing: 0.02em;
+  font-size: 14px;
+}
+#links span {
+  font: italic 600 17px "Cormorant Garamond";
+  text-transform: none;
+  color: #31503c;
+}
+#links button:hover {
+  color: #c85c19;
+}
+label {
+  display: block;
+  margin: 24px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.share {
+  display: flex;
+}
+input {
+  min-width: 0;
+  flex: 1;
+  font: 16px Georgia;
+  padding: 10px;
+  border: 1px solid #bd863e;
+}
+#copy {
+  font-size: 11px;
+  padding: 10px;
+  letter-spacing: 0.05em;
+}
+output {
+  font: 15px Georgia;
+  display: block;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+@media (max-aspect-ratio: 4/5) {
+  #palace {
+    background-image: url("/courtyard.webp");
+  }
+  header {
+    top: 30%;
+    width: 96%;
+  }
+  h1 {
+    font-size: min(21vw, 10.4vh);
+    line-height: 0.98;
+    margin: 2vh auto;
+  }
+  em {
+    display: block;
+    line-height: 0.8;
+    font-size: 0.46em;
+  }
+  .date {
+    font-size: 4.1vw;
+  }
+  #guest:not(:empty) {
+    font-size: min(2.4vh, 5vw);
+    max-width: 87%;
+  }
+  #fallback {
+    width: min(84vw, 44vh);
+    top: 70%;
+  }
+  #road {
+    background-size: 140% auto;
+  }
+  article {
+    width: 65%;
+  }
+  article .date {
+    font-size: 3.55vw;
+  }
+  h2 {
+    font-size: 13vw;
+  }
+  p {
+    font-size: min(5.6vw, 2.8vh);
+  }
+  nav {
+    justify-content: space-between;
+    left: 15px;
+  }
+}
+@media (max-height: 530px) {
+  #next {
+    padding: 5px 15px;
+    top: 92%;
+  }
+  p {
+    font-size: 4vh;
+  }
+  .lotus {
+    display: none;
+  }
+  article {
+    top: 65%;
+  }
+  nav button {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #petals {
+    display: none;
+  }
+}
+#overhead {
+  position: absolute;
+  filter: drop-shadow(3px 6px 4px #35190755);
+}
+#palace::after {
+  content: "";
+  position: absolute;
+  inset: 73% 0 0;
+  background: radial-gradient(
+    ellipse 38% 50% at 50% 50%,
+    #fbe1bc 48%,
+    transparent 100%
+  );
+}
+@media (max-aspect-ratio: 4/5) {
+  #palace::after {
+    background: radial-gradient(
+      ellipse 61% 50% at 50% 55%,
+      #fbe1bc 45%,
+      transparent 100%
+    );
+  }
+}
