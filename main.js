@@ -5,33 +5,38 @@ const events = [
     "Haldi",
     23,
     "Noon",
-    "Come ready for turmeric-stained hands, bright yellow smiles and a little mischief.",
+    "Let’s welcome the wedding festivities with the glow of haldi, joyful laughter and the blessings of our loved ones. Come celebrate this beautiful beginning with us.",
   ],
   [
     "Sangeet",
     23,
     "Evening",
-    "Pick a side, learn a step or two, and meet us on the dance floor.",
+    "An evening of music, dancing and unforgettable memories awaits! Join both our families as we celebrate love, laughter and the happiness of coming together.",
   ],
   [
     "Sagai",
     24,
     "Morning",
-    "Two rings, two families and the first promise of our wedding day.",
+    "With the exchange of rings, we celebrate our promise to stand beside each other through every chapter of life. Your presence will make this moment even more special.",
   ],
   [
     "Reception",
     24,
     "Evening",
-    "Join us for dinner, photographs and the stories we’ll be telling for years.",
+    "Join us for a warm evening of celebrations, heartfelt wishes, conversations and a delicious dinner as our two families become one.",
   ],
   [
     "Shubh Lagn",
     24,
     "Night",
-    "As we take our seven steps around the sacred fire, we ask for your blessings.",
+    "As we take our seven sacred steps around the holy fire, we promise a lifetime of love, trust and togetherness. We humbly seek your blessings for our new journey.",
   ],
-  ["Padharo Sa!", null, null, "We can’t wait to celebrate with you."],
+  [
+    "With love & gratitude",
+    null,
+    null,
+    "Our celebration would be incomplete without you. Thank you for being part of our story. We look forward to creating beautiful memories together and receiving your love and blessings.",
+  ],
 ];
 const params = new URLSearchParams(location.search);
 const guest = (params.get("guest") || params.get("name") || "")
@@ -43,9 +48,21 @@ const reduced = matchMedia("(prefers-reduced-motion:reduce)");
 const dialog = $("dialog");
 // Insert a memory on the way to Haldi, between the two days and before the vows.
 const memories = [
-  ["Where we began", "Illustrated portrait of Anup and Saloni at their engagement"],
-  ["Just us", "Illustrated portrait of Saloni applying haldi to Anup"],
-  ["One more dance", "Illustrated portrait of Anup and Saloni dancing at Sangeet"],
+  [
+    "Where it all began",
+    "Illustrated portrait of Anup and Saloni at their engagement",
+    "A promise of forever, surrounded by love and the people who mean the world to us.",
+  ],
+  [
+    "A little sunshine",
+    "Illustrated portrait of Saloni applying haldi to Anup",
+    "A golden moment of laughter, traditions and blessings as we step towards our new life.",
+  ],
+  [
+    "Dancing into forever",
+    "Illustrated portrait of Anup and Saloni dancing at Sangeet",
+    "Every song, every step and every shared smile brings us closer to our beautiful tomorrow.",
+  ],
 ];
 const route = [...events];
 for (const [index, photo] of [
@@ -59,11 +76,12 @@ document.body.style.height = (last + 1) * 100 + "svh";
 const photoFrames = [];
 function memory(el, photo, title) {
   el.className = "memory";
-  el.innerHTML = '<div class="arch"><img alt=""></div><h2></h2>';
+  el.innerHTML = '<div class="arch"><img alt=""></div><h2></h2><p class="memory-copy"></p>';
   const img = el.querySelector("img");
   img.alt = memories[photo][1];
   img.src = "/memories/" + (photo + 1) + ".webp";
   el.querySelector("h2").textContent = title;
+  el.querySelector(".memory-copy").textContent = memories[photo][2];
   photoFrames[photo] = img;
   $("#stops").append(el);
   return el;
@@ -116,11 +134,11 @@ const cards = route.map(([title, date, time, copy, photo], i) => {
   if (photo !== undefined) return memory(el, photo, title);
   el.innerHTML =
     '<div class="small">' +
-    (date ? "✦ &nbsp; " + time + " &nbsp; ✦" : "With love") +
+    (date ? "✦ &nbsp; " + time + " &nbsp; ✦" : "Padharo Sa!") +
     "</div><h2>" +
     title +
     '</h2><div class="date">' +
-    (date ? date + " February 2027" : "Anup & Saloni") +
+    (date ? date + " February 2027" : "ANUP &amp; SALONI") +
     "</div><p></p>";
   el.querySelector("p").textContent = copy;
   $("#stops").append(el);
@@ -142,7 +160,7 @@ $("#copy").onclick = async () => {
   if (name) url.searchParams.set("guest", name);
   try {
     await navigator.clipboard.writeText(url.href);
-    $("output").textContent = "Link copied!";
+    $("output").textContent = "Your personalised invitation link has been copied!";
   } catch {
     $("output").textContent = url.href;
   }
@@ -303,7 +321,7 @@ function render() {
     p >= last - 0.35
       ? "Replay journey"
       : p < 0.3
-        ? "Scroll to begin"
+        ? "Begin our wedding journey"
         : p >= last - 1.35
           ? "With love"
           : "Next stop";
